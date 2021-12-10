@@ -1,4 +1,3 @@
-# Getting Started
 Before running any of the programs here or using this development environment there is some setup required first.  
 We'll need a cross-compiler, the header file for the board, the libraries, and something to flash the programs onto the board.
 
