@@ -74,3 +74,10 @@ Something should be returned with usbserial in the name if it's plugged in.
 Now run your program and open a console and you should be good to go.
 
 **NOTE:** It seems if you close the console and try to open it back up again it will be considered "busy" and thus not be able to open a console. Just unplug the FDTI USB end and plug it back in and it should work.
+
+# Breadboard Programs
+A handful of the programs require the use of connecting the MCU to a breadboard with jumper cables such as [`breadboardled.c`](https://github.com/breakthatbass/msp430-env/blob/main/src/breadboardled.c) and [`breadswitch.c`](https://github.com/breakthatbass/msp430-env/blob/main/src/breadswitch.c).  
+
+If you don't have any of the supplies, you can get everything you need [here](https://www.amazon.com/gp/product/B073ZC68QG/ref=ppx_yo_dt_b_asin_title_o02_s00?ie=UTF8&psc=1).  
+
+Using a breadboard with the MCU is pretty simple. If you need to learn the basics of how breadboards and electricity works, search YouTube. There are a lot of helpful videos. I won't explain how the programs above need to be put together, as they are self-evident if you understand breadboard basics, however, I will explain connecting to any peripherals since those tend to have their own datasheets and requirements.
