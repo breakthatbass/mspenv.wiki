@@ -14,7 +14,7 @@ echo export MSPDEBUG_TILIB_PATH=$HOME/ti/msp430-gcc/bin/ >> $HOME/.zshrc
 
 The `msp430-gcc` toolchain comes downloaded as a directory called `ti`. The `ti` directory needs to be in the `$HOME` directory for the Makefile to work. You can always change the Makefile if you want it in a different location.
 
-### **msp430-gcc Usage**
+**msp430-gcc Usage**
 
 **Compilation**:
 
@@ -45,7 +45,7 @@ On the FDTI cable I have (the one linked above), there are six cables to use, yo
 
 Connect the other end of the jumpers to the pins you're using for uart. If you're using the `uart_init()` function from the lib, that would be yellow to port 2 pin 5 and orange to port 2 pin 6 on the MCU.
 
-### Opening a console
+**Opening a console**
 There are many ways to open up a console to communicate with the board. On both Linux and MacOS the `screen` command works fine. It works like this:
 ```
 screen <FDTI-cable-location> <baude-rate>
