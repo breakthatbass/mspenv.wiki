@@ -75,6 +75,32 @@ Now run your program and open a console and you should be good to go.
 
 **NOTE:** It seems if you close the console and try to open it back up again it will be considered "busy" and thus not be able to open a console. Just unplug the FDTI USB end and plug it back in and it should work.
 
+# LCD and Drivers
+[Datasheet](https://cdn-shop.adafruit.com/datasheets/TC1602A-01T.pdf)
+[Datasheet 2](https://cdn-shop.adafruit.com/datasheets/HD44780.pdf)
+Using an LCD requires some setting up. We connect it to a breadboard and use jumper cables to connect the LCD pins to the MCU.
+There are a total of 16 pins. A quick rundown on connecting to the MCU to work with the `lcdlib` in the repo.  
+
+|# | LCD Pin| MCU Pin|
+|--|--------|---------------|
+|1 |VSS     |GND           |
+|2 |VDD     |5.0+v      |
+|3 |V0      |contrast     | (more on that later...)
+|4 |RS      | P3.5|
+|5 |RW      | GND|
+|6 |E       | P3.4   |
+|7 |D0..D3  | no connection|
+|..|..|..|
+|11|D4      | P3.0  |
+|12|D5      | P3.1 |
+|13|D6      | P3.2  |
+|14|D7      | P3.4  |
+|15|A       | 5.0+v  | (backlight)
+|15| K      | GND   |
+
+
+
+
 # Breadboard Programs
 A handful of the programs require the use of connecting the MCU to a breadboard with jumper cables such as [`breadboardled.c`](https://github.com/breakthatbass/msp430-env/blob/main/src/breadboardled.c) and [`breadswitch.c`](https://github.com/breakthatbass/msp430-env/blob/main/src/breadswitch.c).  
 
