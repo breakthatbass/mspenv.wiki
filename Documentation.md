@@ -32,7 +32,7 @@ Send a single byte to the transmit buffer register.
 ```C
 int uartgetc(void) 
 ```
-attempt to read a byte stored in the recieve buffer register.
+attempt to read a byte stored in the receive buffer register.
 - **returns** byte if found, else return `-1`.
 
 <br>
@@ -47,3 +47,33 @@ read an entire line/string into `buf`.
 
 <br>
 
+# LCD Driver Documentation
+Interact with a 2x16 grid LCD screen
+
+<br>
+
+```C
+void lcd_init(void) 
+```
+initialize LCD driver
+
+<br>
+
+```C
+void lcdprint(char *s, int x, int y) 
+```
+print a string to the LCD
+- `char *s` - the string to write.
+- `int x` - horizontal placement of cursor (0-15).
+- `int y` - vertical placement of cursor (0-1).
+
+<br>
+
+```C
+void lcd_clear(void) 
+```
+convert and int to a string and print it to the LCD.
+- `int val` - the number to print.
+- `int x` - horizontal placement of cursor (0-15).
+- `int y` - vertical placement of cursor (0-1).
+clear the LCD screen.
