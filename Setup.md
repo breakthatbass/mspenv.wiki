@@ -76,8 +76,8 @@ Now run your program and open a console and you should be good to go.
 **NOTE:** It seems if you close the console and try to open it back up again it will be considered "busy" and thus not be able to open a console. Just unplug the FDTI USB end and plug it back in and it should work.
 
 # LCD and Drivers
-[Datasheet](https://cdn-shop.adafruit.com/datasheets/TC1602A-01T.pdf)
-[Datasheet 2](https://cdn-shop.adafruit.com/datasheets/HD44780.pdf)
+[Datasheet](https://cdn-shop.adafruit.com/datasheets/TC1602A-01T.pdf)  
+[Datasheet 2](https://cdn-shop.adafruit.com/datasheets/HD44780.pdf)  
 Using an LCD requires some setting up. We connect it to a breadboard and use jumper cables to connect the LCD pins to the MCU.
 There are a total of 16 pins. A quick rundown on connecting to the MCU to work with the `lcdlib` in the repo.  
 
