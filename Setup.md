@@ -38,40 +38,29 @@ make help
 # UART
 In order to make use of the uartio lib, there is some physical setup. You'll need an [FDTI USB to Serial adapter](https://www.amazon.com/dp/B07RBK2P47?psc=1&ref=ppx_yo2_dt_b_product_details) and connect it to your board on one end, and your PC on the other end. This is how data is sent back and forth between the two systems.
 
+
+```
+PC      USB  |
+--------|||--|
+         |
+         |
+        FTDI
+         |
+        _________       __________
+        |        |      | msp430  |
+        |     TX |------| P2.5    | (yellow)
+        |     RX |------| P3.6    | (orange)
+        ---------       ----------
+
+```
+
 The `uart_init()` function is required before any reading and writing through uart. You can write your own function for that, but I wrote for quick setup. The default baud rate is 9600 and it sets port 2 pin 5 to output and port 2 pin 6 to input.
 
 
-On the FDTI cable I have (the one linked above), there are six cables to use, you really only need to make use of the orange and yellow which the orange is for input and the yellow is for output. You can connect power and ground but here since we're flashing programs constantly, we already have power through the other USB connector. At the very least connect your jumper cables to the orange and yellow cables.
-
-Connect the other end of the jumpers to the pins you're using for uart. If you're using the `uart_init()` function from the lib, that would be yellow to port 2 pin 5 and orange to port 2 pin 6 on the MCU.
-
 **Opening a console**
-There are many ways to open up a console to communicate with the board. On both Linux and MacOS the `screen` command works fine. It works like this:
-```
-screen <FDTI-cable-location> <baude-rate>
-```
-On my MacOS system, I run this:
-```
-screen /dev/cu.usbserial-AR0JW545 9600
-```
-It's very likely you'll have to change the `<FDTI-cable-location>`. To find it you can run one of these commands:
+Run the [`connect`]() script in the root directory.
 
-**MacOS**
-```
-ls /dev/cu.usb* | awk '{print $1}'
-```
-
-**Linux**
-```
-# Linux
-ls /dev/ttyACMO
-ls /dev/serial/by-id
-ls /dev/serial/by-path
-```
-
-Something should be returned with usbserial in the name if it's plugged in.  
-
-Now run your program and open a console and you should be good to go.
+Code the console with cntrl a + d.
 
 **NOTE:** It seems if you close the console and try to open it back up again it will be considered "busy" and thus not be able to open a console. Just unplug the FDTI USB end and plug it back in and it should work.
 
