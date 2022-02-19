@@ -3,18 +3,27 @@ All documentation was made with the [`cdox`](https://github.com/breakthatbass/cd
 
 # uartio documentation
 a handful of basic functions to read and write to UART for the msp430 MCU.  
-[Source](https://github.com/breakthatbass/msp430-env/blob/main/lib/uartio.c)
  
 #
 ```C
-void uartprintf(char *format, ...) 
+void uart_putc(unsigned char byte) 
 ```
-`printf` but for the msp430 MCU to print to UART. Requires `uart_init()`.
+quickly set up a UART connection on port 2 pins 5 and 6.
+Send a single byte to the transmit buffer register.
+- `byte` - byte to send to transmit buffer register.
 
 <br>
 
 ```C
-void uartputs(char *s) 
+unsigned char uart_getc(void) 
+```
+attempt to read a byte stored in the recieve buffer register.
+- **returns** when a byte is recieved .
+
+<br>
+
+```C
+void uart_puts(char *s) 
 ```
 print a string through UART
 - `s` - print each `char` in `s` to an open UART console.
@@ -22,23 +31,7 @@ print a string through UART
 <br>
 
 ```C
-void uartputc(unsigned char byte) 
-```
-Send a single byte to the transmit buffer register.
-- `byte` - byte to send to transmit buffer register.
-
-<br>
-
-```C
-int uartgetc(void) 
-```
-attempt to read a byte stored in the receive buffer register.
-- **returns** byte if found, else return `-1`.
-
-<br>
-
-```C
-char *uartgets(char *buf, int limit) 
+char *uart_gets(char *buf, int limit) 
 ```
 read an entire line/string into `buf`.
 - `buf` - the buffer to read the bytes into.
@@ -47,33 +40,91 @@ read an entire line/string into `buf`.
 
 <br>
 
-# LCD Driver Documentation
-Interact with a 2x16 grid LCD screen
+```C
+void uart_putx(unsigned n) 
+```
+print a hex value
+- `n` - an unsigned integer.
 
 <br>
 
 ```C
-void lcd_init(void) 
+void uart_printf(char *fmt, ...) 
+```
+printf but for the msp430 MCU to print to UART.
+- `fmt` - the string to print.
+- `...` - the list of variables to fill in.
+
+<br>
+
+
+# msp430 LCD device driver documentation
+a simple API to make use of an LCD with an msp430
+#
+```C
+void lcd_init(unsigned int blink_option) 
 ```
 initialize LCD driver
-
-<br>
-
-```C
-void lcdprint(char *s, int x, int y) 
-```
-print a string to the LCD
-- `char *s` - the string to write.
-- `int x` - horizontal placement of cursor (0-15).
-- `int y` - vertical placement of cursor (0-1).
+- `blink_option` - set the cursor blinker on/off. `BLINK_ON` or `BLINK_OFF`.
 
 <br>
 
 ```C
 void lcd_clear(void) 
 ```
-convert and int to a string and print it to the LCD.
-- `int val` - the number to print.
-- `int x` - horizontal placement of cursor (0-15).
-- `int y` - vertical placement of cursor (0-1).
 clear the LCD screen.
+
+<br>
+
+```C
+void lcd_putc(unsigned char c) 
+```
+print a single byte/char to the LCD screen
+- `c` - the char to print.
+
+<br>
+
+```C
+void lcd_puts(char *s) 
+```
+print a string to an LCD and wrap text into the second line.
+- `s` - the string to print.
+
+<br>
+
+```C
+void lcd_puts_xy(int x, int y, char *s) 
+```
+print a string to the LCD in a specific location.
+- `x` - horizonal placement of cursor (0-15).
+- `y` - vertical placement of cursor (0-1).
+- `s` - the string to write.
+
+<br>
+
+```C
+void lcd_putc_xy(int x, int y, unsigned char c) 
+```
+print a char to the LCD in a specific location.
+- `x` - horizonal placement of cursor (0-15).
+- `y` - vertical placement of cursor (0-1).
+
+<br>
+
+```C
+void lcd_goto(int x, int y) 
+```
+move the cursor to a specific location.
+- `x` - horizonal placement of cursor (0-15).
+- `y` - vertical placement of cursor (0-1).
+
+<br>
+
+```C
+void lcd_printf(char *fmt, ...) 
+```
+printf for the LCD. Conversions: `%x`, `%c`, `%d`, `%s`.
+- `fmt` - the string to print.
+- `...` - the list of variables to fill in.
+
+<br>
