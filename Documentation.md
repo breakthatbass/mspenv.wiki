@@ -58,7 +58,7 @@ printf but for the msp430 MCU to print to UART.
 <br>
 
 
-# msp430 LCD device driver documentation
+# LCD driver documentation
 a simple API to make use of an LCD with an msp430
 #
 ```C
