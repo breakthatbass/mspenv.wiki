@@ -22,7 +22,7 @@ Compile all `.c` files (must be in the `src` directory):
 ```
 make
 ```
-Running `make` will compile all `.c` files into an equivalent `.elf` file and place them all in a directory named `elves`...🧝.
+Running `make` will compile all `.c` files into an equivalent `.elf` file and place them all in a directory named `build`.
 
 **Flashing**:
 ```
