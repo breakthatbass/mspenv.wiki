@@ -68,7 +68,7 @@ Code the console with cntrl a + d.
 [Datasheet](https://cdn-shop.adafruit.com/datasheets/TC1602A-01T.pdf)  
   
 Using an LCD requires some setting up. We connect it to a breadboard and use jumper cables to connect the LCD pins to the MCU.
-There are a total of 16 pins which 8 are data buses, however, is our library we only use 4 of the data buses.
+There are a total of 16 pins which 8 are data buses, however, in the library here we only use 4 of the data buses.
 
 ```
 msp430
