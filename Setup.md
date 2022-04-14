@@ -9,7 +9,7 @@ To do anything in this repo there is some setup. We'll need a cross-compiler, he
 
 Something like this would work:
 ```
-echo export MSPDEBUG_TILIB_PATH=$HOME/ti/msp430-gcc/bin/ >> $HOME/.zshrc
+echo "export MSPDEBUG_TILIB_PATH=$HOME/ti/msp430-gcc/bin/" >> $HOME/.zshrc
 ```
 
 The `msp430-gcc` toolchain comes downloaded as a directory called `ti`. The `ti` directory needs to be in the `$HOME` directory for the Makefile to work. You can always change the Makefile if you want it in a different location.
